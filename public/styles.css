@@ -1,0 +1,27 @@
+:root { --bg: #fbf7f2; --surface-2: #f3ece4; --line: #eadfd3; --text: #1d1a24; --muted: #75697a;
+  --primary: #ff5a4e; --accent: #2b2540; --display: 'Georgia', 'Times New Roman', serif; --radius: 16px; }
+.brand .logo { background: var(--accent); }
+.cart-btn { position: relative; }
+.count { background: var(--primary); color: #fff; border-radius: 99px; padding: 0 7px; font-size: .75rem; }
+.hero { display: grid; grid-template-columns: 1.1fr 1fr; background: var(--accent); color: #fff; min-height: 380px; }
+.hero .copy { padding: 48px; display: grid; align-content: center; gap: 14px; }
+.hero h1 { font-size: clamp(2rem, 4vw, 3.2rem); margin: 0; }
+.hero p { color: #d9d3e6; max-width: 40ch; margin: 0; }
+.hero img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 760px) { .hero { grid-template-columns: 1fr; } .hero img { max-height: 240px; } .hero .copy { padding: 30px; } }
+.search { display: flex; gap: 8px; background: #fff; padding: 6px; border-radius: 12px; max-width: 440px; }
+.search input { border: 0; } .search input:focus { box-shadow: none; }
+.price { font: 700 1.05rem var(--font); color: var(--accent); }
+.stars { color: #f5a524; letter-spacing: 1px; }
+.product { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+.product .media { border-radius: var(--radius); overflow: hidden; aspect-ratio: 1; background: var(--surface-2); }
+.product .media img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 760px) { .product { grid-template-columns: 1fr; } }
+.qty { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.qty button { border: 0; background: var(--surface-2); width: 36px; cursor: pointer; font-size: 1.1rem; }
+.qty input { width: 52px; border: 0; text-align: center; border-radius: 0; }
+.line { display: grid; grid-template-columns: 72px 1fr auto auto; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.line img { width: 72px; height: 72px; object-fit: cover; border-radius: 10px; }
+.shop-head { display: flex; gap: 20px; align-items: center; }
+.shop-head img { width: 96px; height: 96px; border-radius: 22px; object-fit: cover; }
+.thumb { width: 46px; height: 46px; border-radius: 8px; object-fit: cover; }
