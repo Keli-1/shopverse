@@ -14,28 +14,39 @@ const Cart = {
 Cart.badge();
 
 const stars = (r) => r ? html`<span class="stars" aria-label="${r} out of 5">${'★'.repeat(Math.round(r))}${'☆'.repeat(5 - Math.round(r))}</span>` : '';
-const card = (p) => html`<a class="tile" href="#/product/${p.id}">
-  <div class="media"><img loading="lazy" src="${p.image || '/img/hero.jpg'}" alt="${p.name}"></div>
-  <div class="body"><span class="muted small">${p.shop_name}</span><strong>${p.name}</strong>
-  <div class="row between"><span class="price">${money(p.price)}</span>${p.rating ? html`<span class="small">${stars(p.rating)}</span>` : ''}</div>
-  ${p.quantity === 0 ? html`<span class="badge err">Sold out</span>` : ''}</div></a>`;
+const heart = '<svg width="13" height="13" viewBox="0 0 24 24" fill="#e01e26"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>';
+const arrowR = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const card = (p) => html`<a class="pcard" href="#/product/${p.id}">
+  <div class="pcard__img"><img loading="lazy" src="${p.image || '/img/hero.jpg'}" alt="${p.name}">${p.quantity === 0 ? html`<span class="badge err pcard__sold">Sold out</span>` : ''}</div>
+  <div class="pcard__name"><span>${p.name}</span><span class="dots" aria-hidden="true">···</span></div>
+  <div class="pcard__row"><span class="price">${money(p.price)}</span><span class="likes">${raw(heart)} ${p.reviews || 0}</span></div>
+  <span class="pcard__shop">${p.shop_name}</span></a>`;
+const CAT_BLURB = { Shoes: ['Step', 'In Style'], Beauty: ['Glow', 'Every Day'], Fragrance: ['Signature', 'Scents'], Gadgets: ['Smarter', 'Living'], Fashion: ['Fresh', 'Looks'], Home: ['Cosy', 'Spaces'], Books: ['Read', 'More'] };
 
 // ---------- pages ----------
 async function home(_, q) {
-  const [cats, list] = await Promise.all([api('/categories'), api('/products?' + new URLSearchParams(q))]);
+  const [cats, list, all] = await Promise.all([api('/categories'), api('/products?' + new URLSearchParams(q)), api('/products?limit=40')]);
+  const firstImg = (cat) => all.items.find((p) => p.category === cat)?.image || '/img/hero.jpg';
+  const landing = !q.q && !q.category && !q.sort;
   return html`
-  ${!q.q && !q.category ? html`<section class="hero">
-    <div class="copy"><span class="badge" style="background:#ffffff22;color:#fff">New season</span>
-      <h1>Independent stores. One cart.</h1><p>Shop sneakers, skincare and gadgets from local sellers, and check out once.</p>
-      <form class="search" onsubmit="event.preventDefault();location.hash='#/?q='+encodeURIComponent(this.q.value)"><input name="q" placeholder="Search products" aria-label="Search products"><button class="btn primary">Search</button></form>
-      <a class="small" style="color:#fff" href="#/register">Open your own store →</a></div>
-    <img src="/img/hero.jpg?w=1200" alt="Sneakers on a box"></section>` : ''}
-  <div class="section-title"><h2>${q.q ? `Results for “${q.q}”` : q.category || 'Latest products'}</h2>
-    <select aria-label="Sort" style="width:auto" onchange="location.hash='#/?'+new URLSearchParams({...${raw(JSON.stringify(q).replace(/</g, ''))}, sort:this.value})">
+  ${landing ? html`<section class="hero">
+      <div class="hero__copy"><p class="hero__kick">Discover. Shop. Upgrade.</p><h1>Latest Picks<br><span>From Local Stores</span></h1>
+        <p>Sneakers, skincare, fragrance and gadgets from independent sellers. One cart, one checkout.</p>
+        <div class="row"><a class="btn primary" href="#/?sort=rating">Shop Now ${raw(arrowR)}</a><a class="btn outline" href="#/shops">Browse Stores</a></div>
+        <div class="hero__perks"><span>🇬🇭 Nationwide delivery</span><span>🔒 Paystack checkout</span><span>🚚 Fast dispatch</span></div></div>
+      <div class="hero__art"><span class="hero__red"></span>
+        <img class="hi hi--1" src="${firstImg('Gadgets')}" alt=""><img class="hi hi--2" src="${firstImg('Shoes')}" alt=""><img class="hi hi--3" src="${firstImg('Fragrance')}" alt="">
+        <span class="hero__badge">New<br>Arrivals</span></div></section>
+    <section class="cattiles">${cats.slice(0, 5).map((c) => html`<a class="cattile" href="#/?category=${encodeURIComponent(c.name)}"><img src="${firstImg(c.name)}" alt=""><span><b>${c.name}</b><small>${(CAT_BLURB[c.name] || [c.count + ' items', ''])[0]}<br>${(CAT_BLURB[c.name] || ['', ''])[1]}</small></span><i>${raw(arrowR)}</i></a>`)}</section>` : ''}
+  <div class="section-title"><h2>${q.q ? `Results for “${q.q}”` : q.category || (q.sort ? 'All products' : 'Trending Products')}</h2>
+    <div class="row"><select aria-label="Sort" style="width:auto" onchange="location.hash='#/?'+new URLSearchParams({...${raw(JSON.stringify(q).replace(/</g, ''))}, sort:this.value})">
       ${[['', 'Newest'], ['price_asc', 'Price: low to high'], ['price_desc', 'Price: high to low'], ['rating', 'Top rated']].map(([v, l]) => html`<option value="${v}" ${q.sort === v ? 'selected' : ''}>${l}</option>`)}
-    </select></div>
-  <div class="row mb"><a class="chip ${!q.category ? 'on' : ''}" href="#/">All</a>${cats.map((c) => html`<a class="chip ${q.category === c.name ? 'on' : ''}" href="#/?category=${encodeURIComponent(c.name)}">${c.name} <span class="muted">${c.count}</span></a>`)}</div>
-  ${list.items.length ? html`<div class="grid">${list.items.map(card)}</div>` : html`<div class="empty"><h3>No products match</h3><a class="btn" href="#/">Clear filters</a></div>`}`;
+    </select>${landing ? html`<a class="viewall" href="#/?sort=rating">View all</a>` : ''}</div></div>
+  ${landing ? '' : html`<div class="row mb"><a class="chip ${!q.category ? 'on' : ''}" href="#/">All</a>${cats.map((c) => html`<a class="chip ${q.category === c.name ? 'on' : ''}" href="#/?category=${encodeURIComponent(c.name)}">${c.name} <span class="muted">${c.count}</span></a>`)}</div>`}
+  ${list.items.length ? html`<div class="pgrid">${(landing ? list.items.slice(0, 6) : list.items).map(card)}</div>` : html`<div class="empty"><h3>No products match</h3><a class="btn" href="#/">Clear filters</a></div>`}
+  ${landing ? html`<section class="perks">${[['🚚', 'Nationwide Delivery', 'Fast dispatch across Ghana'], ['🛡️', 'Secure Payments', 'Card & mobile money via Paystack'], ['↺', 'Easy Returns', 'Cancel before processing'], ['🎧', 'Seller Support', 'Talk to the store directly']].map(([i, t, d]) => html`<div><span>${i}</span><p><b>${t}</b><small>${d}</small></p></div>`)}</section>
+    <section class="promo2"><div class="deal"><span class="deal__ic">🎁</span><div><h3>Exclusive Deals for You!</h3><p>Top-rated picks from Ghana's independent stores, handpicked for you.</p><a class="btn" href="#/?sort=rating">Shop Deals ${raw(arrowR)}</a></div></div>
+      <form class="news" onsubmit="event.preventDefault();UI.toast('Thanks! You are on the list.');this.reset()"><h3>Get the Latest Drops &amp; Deals</h3><p class="muted">Join our newsletter and never miss a new arrival.</p><div class="row"><input type="email" required placeholder="Enter your email" aria-label="Email"><button class="btn primary">Subscribe</button></div></form></section>` : ''}`;
 }
 
 async function product({ id }, _, el) {

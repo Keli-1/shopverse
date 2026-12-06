@@ -1,5 +1,7 @@
 # Shopverse — Multi-vendor marketplace
 
+![Screenshot](docs/screenshot.webp)
+
 Independent sellers open stores and list products; shoppers browse, review and check out once across stores.
 
 **Live demo:** https://keli-shopverse.onrender.com *(free hosting: the first visit after a quiet spell can take up to a minute to wake up, and demo data resets then)*

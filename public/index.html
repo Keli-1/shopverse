@@ -4,13 +4,16 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shopverse</title>
 <meta name="description" content="Shopverse — a multi-vendor marketplace">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/base.css"><link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 <header class="topbar"><div class="wrap">
-  <a class="brand" href="#/"><span class="logo">S</span>Shopverse</a>
+  <a class="brand" href="#/"><span class="logo" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7z" fill="none" stroke="#e01e26" stroke-width="2.2"/><path d="M8 10.5 12 13l4-2.5" fill="none" stroke="#111" stroke-width="2.2"/></svg></span><span>Shopverse<small>Discover. Shop. Upgrade.</small></span></a>
+  <form class="topsearch" onsubmit="event.preventDefault();location.hash='#/?q='+encodeURIComponent(this.q.value)"><input name="q" placeholder="Search sneakers, skincare, gadgets and more" aria-label="Search products"><button aria-label="Search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></form>
   <nav class="nav" id="nav">
-    <a href="#/">Shop</a><a href="#/shops">Stores</a><a href="#/orders" data-auth>My orders</a><a href="#/seller" data-role="seller">Seller hub</a>
+    <a href="#/">Home</a><a href="#/shops">Stores</a><a href="#/orders" data-auth>My orders</a><a href="#/seller" data-role="seller">Seller hub</a>
   </nav>
   <div class="userbox">
     <a class="btn ghost cart-btn" href="#/cart" aria-label="Cart">🛒 <span id="cartCount" class="count">0</span></a>
