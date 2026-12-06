@@ -1,0 +1,167 @@
+# Render Blueprint: deploys all 10 portfolio apps from their own GitHub repos.
+# Render dashboard → New → Blueprint → pick this repo. Free plan.
+services:
+  - type: web
+    name: keli-shopverse
+    runtime: node
+    plan: free
+    repo: https://github.com/Keli-1/shopverse
+    branch: main
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: APP_SECRET
+        generateValue: true
+      - key: PAYSTACK_SECRET_KEY
+        sync: false
+      - key: PAYSTACK_PUBLIC_KEY
+        sync: false
+      - key: PAYSTACK_CURRENCY
+        value: GHS
+  - type: web
+    name: keli-nestfinder
+    runtime: node
+    plan: free
+    repo: https://github.com/Keli-1/nestfinder
+    branch: main
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: APP_SECRET
+        generateValue: true
+  - type: web
+    name: keli-carepoint
+    runtime: node
+    plan: free
+    repo: https://github.com/Keli-1/carepoint
+    branch: main
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: APP_SECRET
+        generateValue: true
+      - key: PAYSTACK_SECRET_KEY
+        sync: false
+      - key: PAYSTACK_PUBLIC_KEY
+        sync: false
+      - key: PAYSTACK_CURRENCY
+        value: GHS
+  - type: web
+    name: keli-novachat
+    runtime: node
+    plan: free
+    repo: https://github.com/Keli-1/novachat
+    branch: main
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: APP_SECRET
+        generateValue: true
+  - type: web
+    name: keli-sentinel-siem
+    runtime: node
+    plan: free
+    repo: https://github.com/Keli-1/sentinel-siem
+    branch: main
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: APP_SECRET
+        generateValue: true
+  - type: web
+    name: keli-learnhub
+    runtime: node
+    plan: free
+    repo: https://github.com/Keli-1/learnhub
+    branch: main
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: APP_SECRET
+        generateValue: true
+      - key: PAYSTACK_SECRET_KEY
+        sync: false
+      - key: PAYSTACK_PUBLIC_KEY
+        sync: false
+      - key: PAYSTACK_CURRENCY
+        value: GHS
+  - type: web
+    name: keli-hireloop
+    runtime: node
+    plan: free
+    repo: https://github.com/Keli-1/hireloop
+    branch: main
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: APP_SECRET
+        generateValue: true
+  - type: web
+    name: keli-chowgo
+    runtime: node
+    plan: free
+    repo: https://github.com/Keli-1/chowgo
+    branch: main
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: APP_SECRET
+        generateValue: true
+      - key: PAYSTACK_SECRET_KEY
+        sync: false
+      - key: PAYSTACK_PUBLIC_KEY
+        sync: false
+      - key: PAYSTACK_CURRENCY
+        value: GHS
+  - type: web
+    name: keli-ledgerly
+    runtime: node
+    plan: free
+    repo: https://github.com/Keli-1/ledgerly
+    branch: main
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: APP_SECRET
+        generateValue: true
+  - type: web
+    name: keli-circle-social
+    runtime: node
+    plan: free
+    repo: https://github.com/Keli-1/circle-social
+    branch: main
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: APP_SECRET
+        generateValue: true
